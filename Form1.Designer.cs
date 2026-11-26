@@ -32,6 +32,8 @@ partial class Form1
 
     // --- STT Bileşenleri ---
     private System.Windows.Forms.Panel pnlSttTop;
+    private System.Windows.Forms.FlowLayoutPanel flowSttButtons;
+    private System.Windows.Forms.Button btnRecognizeFile;
     private System.Windows.Forms.Button btnStartListening;
     private System.Windows.Forms.Button btnStopListening;
     private System.Windows.Forms.Button btnClearStt;
@@ -90,6 +92,8 @@ partial class Form1
 
         // STT
         pnlSttTop = new System.Windows.Forms.Panel();
+        flowSttButtons = new System.Windows.Forms.FlowLayoutPanel();
+        btnRecognizeFile = new System.Windows.Forms.Button();
         btnStartListening = new System.Windows.Forms.Button();
         btnStopListening = new System.Windows.Forms.Button();
         btnClearStt = new System.Windows.Forms.Button();
@@ -117,6 +121,7 @@ partial class Form1
 
         tabStt.SuspendLayout();
         pnlSttTop.SuspendLayout();
+        flowSttButtons.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)splitStt).BeginInit();
         splitStt.Panel1.SuspendLayout();
         splitStt.Panel2.SuspendLayout();
@@ -352,21 +357,31 @@ partial class Form1
         // pnlSttTop
         pnlSttTop.BackColor = Color.FromArgb(245, 248, 250);
         pnlSttTop.BorderStyle = BorderStyle.FixedSingle;
-        pnlSttTop.Controls.Add(btnStartListening);
-        pnlSttTop.Controls.Add(btnStopListening);
-        pnlSttTop.Controls.Add(btnClearStt);
-        pnlSttTop.Controls.Add(btnSaveStt);
+        // Butonlar FlowLayoutPanel içinde soldan sağa dizilir, durum etiketi sağa yaslanır;
+        // ekran ölçeği büyüse de etiket butonların üzerine binmez.
+        pnlSttTop.Controls.Add(flowSttButtons);
         pnlSttTop.Controls.Add(lblSttStatus);
         pnlSttTop.Dock = DockStyle.Top;
         pnlSttTop.Location = new Point(6, 6);
         pnlSttTop.Name = "pnlSttTop";
+        pnlSttTop.Padding = new Padding(8, 8, 8, 8);
         pnlSttTop.Size = new Size(864, 48);
+
+        flowSttButtons.Controls.Add(btnStartListening);
+        flowSttButtons.Controls.Add(btnStopListening);
+        flowSttButtons.Controls.Add(btnRecognizeFile);
+        flowSttButtons.Controls.Add(btnClearStt);
+        flowSttButtons.Controls.Add(btnSaveStt);
+        flowSttButtons.Dock = DockStyle.Fill;
+        flowSttButtons.Name = "flowSttButtons";
+        flowSttButtons.WrapContents = false;
 
         btnStartListening.BackColor = Color.FromArgb(46, 139, 87);
         btnStartListening.FlatStyle = FlatStyle.Flat;
         btnStartListening.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         btnStartListening.ForeColor = Color.White;
-        btnStartListening.Location = new Point(10, 8);
+        btnStartListening.AutoSize = true;
+        btnStartListening.Margin = new Padding(0, 0, 6, 0);
         btnStartListening.Name = "btnStartListening";
         btnStartListening.Size = new Size(145, 30);
         btnStartListening.Text = "🎙️ Dinlemeyi Başlat";
@@ -378,17 +393,31 @@ partial class Form1
         btnStopListening.FlatStyle = FlatStyle.Flat;
         btnStopListening.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         btnStopListening.ForeColor = Color.White;
-        btnStopListening.Location = new Point(161, 8);
+        btnStopListening.AutoSize = true;
+        btnStopListening.Margin = new Padding(0, 0, 6, 0);
         btnStopListening.Name = "btnStopListening";
-        btnStopListening.Size = new Size(145, 30);
-        btnStopListening.Text = "⏹ Dinlemeyi Durdur";
+        btnStopListening.Size = new Size(90, 30);
+        btnStopListening.Text = "⏹ Durdur";
         btnStopListening.UseVisualStyleBackColor = false;
         btnStopListening.Click += BtnStopListening_Click;
+
+        btnRecognizeFile.AutoSize = true;
+        btnRecognizeFile.BackColor = Color.FromArgb(106, 90, 205);
+        btnRecognizeFile.FlatStyle = FlatStyle.Flat;
+        btnRecognizeFile.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        btnRecognizeFile.ForeColor = Color.White;
+        btnRecognizeFile.Margin = new Padding(0, 0, 6, 0);
+        btnRecognizeFile.Name = "btnRecognizeFile";
+        btnRecognizeFile.Size = new Size(130, 30);
+        btnRecognizeFile.Text = "📂 .wav'dan Tanı";
+        btnRecognizeFile.UseVisualStyleBackColor = false;
+        btnRecognizeFile.Click += BtnRecognizeFile_Click;
 
         btnClearStt.BackColor = Color.FromArgb(240, 240, 240);
         btnClearStt.FlatStyle = FlatStyle.Flat;
         btnClearStt.Font = new Font("Segoe UI", 9F);
-        btnClearStt.Location = new Point(312, 8);
+        btnClearStt.AutoSize = true;
+        btnClearStt.Margin = new Padding(0, 0, 6, 0);
         btnClearStt.Name = "btnClearStt";
         btnClearStt.Size = new Size(90, 30);
         btnClearStt.Text = "🗑 Temizle";
@@ -399,21 +428,22 @@ partial class Form1
         btnSaveStt.FlatStyle = FlatStyle.Flat;
         btnSaveStt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         btnSaveStt.ForeColor = Color.White;
-        btnSaveStt.Location = new Point(408, 8);
+        btnSaveStt.AutoSize = true;
+        btnSaveStt.Margin = new Padding(0, 0, 6, 0);
         btnSaveStt.Name = "btnSaveStt";
-        btnSaveStt.Size = new Size(145, 30);
-        btnSaveStt.Text = "💾 Metni Kaydet (.txt)";
+        btnSaveStt.Size = new Size(115, 30);
+        btnSaveStt.Text = "💾 Kaydet (.txt)";
         btnSaveStt.UseVisualStyleBackColor = false;
         btnSaveStt.Click += BtnSaveStt_Click;
 
-        lblSttStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        lblSttStatus.AutoEllipsis = true;
         lblSttStatus.BackColor = Color.FromArgb(235, 235, 235);
         lblSttStatus.BorderStyle = BorderStyle.FixedSingle;
+        lblSttStatus.Dock = DockStyle.Right;
         lblSttStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         lblSttStatus.ForeColor = Color.DimGray;
-        lblSttStatus.Location = new Point(625, 8);
         lblSttStatus.Name = "lblSttStatus";
-        lblSttStatus.Size = new Size(225, 30);
+        lblSttStatus.Size = new Size(210, 30);
         lblSttStatus.Text = "○ MİKROFON KAPALI";
         lblSttStatus.TextAlign = ContentAlignment.MiddleCenter;
 
@@ -508,6 +538,8 @@ partial class Form1
         ((System.ComponentModel.ISupportInitialize)tbVolume).EndInit();
 
         tabStt.ResumeLayout(false);
+        flowSttButtons.ResumeLayout(false);
+        flowSttButtons.PerformLayout();
         pnlSttTop.ResumeLayout(false);
         splitStt.Panel1.ResumeLayout(false);
         splitStt.Panel2.ResumeLayout(false);

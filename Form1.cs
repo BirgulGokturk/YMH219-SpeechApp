@@ -235,6 +235,7 @@ public partial class Form1 : Form
             {
                 btnStartListening.Enabled = !isListening;
                 btnStopListening.Enabled = isListening;
+                btnRecognizeFile.Enabled = !isListening;
 
                 if (isListening)
                 {
@@ -265,12 +266,84 @@ public partial class Form1 : Form
 
     private void BtnStartListening_Click(object? sender, EventArgs e)
     {
+        // Türkçe model ilk kullanımda belleğe yüklenir; bu birkaç saniye sürebilir
+        ShowModelLoadingHint();
         _stt.StartListening();
+        Cursor = Cursors.Default;
     }
 
     private void BtnStopListening_Click(object? sender, EventArgs e)
     {
         _stt.StopListening();
+    }
+
+    /// <summary>
+    /// Seçilen .wav ses dosyasını metne dönüştürür. Tanınan cümleler mikrofonla tanımadaki gibi
+    /// metin alanına ve geçmiş tablosuna eklenir (SpeechRecognized olayı üzerinden).
+    /// </summary>
+    private async void BtnRecognizeFile_Click(object? sender, EventArgs e)
+    {
+        using var ofd = new OpenFileDialog
+        {
+            Filter = "WAV Ses Dosyası (*.wav)|*.wav",
+            Title = "Metne Dönüştürülecek Ses Dosyasını Seçin"
+        };
+
+        if (ofd.ShowDialog() != DialogResult.OK) return;
+
+        string fileName = Path.GetFileName(ofd.FileName);
+        SetFileRecognitionState(true, fileName);
+        ShowModelLoadingHint();
+
+        try
+        {
+            int count = await _stt.RecognizeWaveFileAsync(ofd.FileName);
+            lblLiveHypothesis.Text = count > 0
+                ? $"'{fileName}' dosyasından {count} cümle tanındı."
+                : $"'{fileName}' dosyasında tanınabilen bir konuşma bulunamadı.";
+        }
+        catch (Exception ex)
+        {
+            lblLiveHypothesis.Text = "Dosya işlenemedi.";
+            MessageBox.Show(
+                $"Ses dosyası metne dönüştürülemedi:\n{ex.Message}\n\nDosyanın geçerli bir .wav (PCM) ses dosyası olduğundan emin olun.",
+                "Dosyadan Tanıma Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally
+        {
+            Cursor = Cursors.Default;
+            SetFileRecognitionState(false);
+        }
+    }
+
+    private void SetFileRecognitionState(bool isBusy, string fileName = "")
+    {
+        btnRecognizeFile.Enabled = !isBusy;
+        btnStartListening.Enabled = !isBusy;
+
+        if (isBusy)
+        {
+            lblSttStatus.Text = "📂 DOSYA İŞLENİYOR...";
+            lblSttStatus.BackColor = Color.FromArgb(235, 232, 255);
+            lblSttStatus.ForeColor = Color.SlateBlue;
+            lblLiveHypothesis.Text = $"'{fileName}' metne dönüştürülüyor...";
+        }
+        else
+        {
+            lblSttStatus.Text = "○ MİKROFON KAPALI";
+            lblSttStatus.BackColor = Color.FromArgb(235, 235, 235);
+            lblSttStatus.ForeColor = Color.DimGray;
+        }
+    }
+
+    private void ShowModelLoadingHint()
+    {
+        Cursor = Cursors.WaitCursor;
+        if (!lblSttStatus.Text.StartsWith("📂"))
+        {
+            lblSttStatus.Text = "⏳ Model hazırlanıyor...";
+        }
+        lblSttStatus.Refresh();
     }
 
     private void BtnClearStt_Click(object? sender, EventArgs e)
