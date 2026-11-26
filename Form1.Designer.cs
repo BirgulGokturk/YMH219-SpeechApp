@@ -203,6 +203,7 @@ partial class Form1
         grpTtsSettings.Size = new Size(864, 110);
         grpTtsSettings.Text = "⚙️ Ses Ayarları (Ses Tonu, Hız ve Düzey)";
 
+        // Kontroller, etiketler ekran ölçeği büyüdüğünde (%125) kesilmesin diye etiketlerden biraz uzağa yerleştirildi
         lblVoice.AutoSize = true;
         lblVoice.Location = new Point(15, 28);
         lblVoice.Name = "lblVoice";
@@ -211,9 +212,9 @@ partial class Form1
 
         cmbVoices.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbVoices.Font = new Font("Segoe UI", 9F);
-        cmbVoices.Location = new Point(85, 25);
+        cmbVoices.Location = new Point(110, 25);
         cmbVoices.Name = "cmbVoices";
-        cmbVoices.Size = new Size(240, 23);
+        cmbVoices.Size = new Size(215, 23);
         cmbVoices.SelectedIndexChanged += CmbVoices_SelectedIndexChanged;
 
         lblRate.AutoSize = true;
@@ -223,17 +224,17 @@ partial class Form1
         lblRate.Text = "Okuma Hızı:";
 
         tbRate.LargeChange = 2;
-        tbRate.Location = new Point(415, 22);
+        tbRate.Location = new Point(440, 22);
         tbRate.Maximum = 10;
         tbRate.Minimum = -10;
         tbRate.Name = "tbRate";
-        tbRate.Size = new Size(160, 45);
+        tbRate.Size = new Size(150, 45);
         tbRate.Value = 0;
         tbRate.Scroll += TbRate_Scroll;
 
         lblRateVal.AutoSize = true;
         lblRateVal.Font = new Font("Segoe UI", 9F);
-        lblRateVal.Location = new Point(580, 28);
+        lblRateVal.Location = new Point(595, 28);
         lblRateVal.Name = "lblRateVal";
         lblRateVal.Size = new Size(42, 15);
         lblRateVal.Text = "Normal";
@@ -245,10 +246,10 @@ partial class Form1
         lblVolume.Text = "Ses Seviyesi:";
 
         tbVolume.LargeChange = 10;
-        tbVolume.Location = new Point(85, 65);
+        tbVolume.Location = new Point(110, 65);
         tbVolume.Maximum = 100;
         tbVolume.Name = "tbVolume";
-        tbVolume.Size = new Size(240, 45);
+        tbVolume.Size = new Size(215, 45);
         tbVolume.TickFrequency = 10;
         tbVolume.Value = 100;
         tbVolume.Scroll += TbVolume_Scroll;
