@@ -114,6 +114,12 @@ namespace YMH219_SpeechApp.Services
         /// </summary>
         public void Stop()
         {
+            // Duraklatılmış bir seslendirme iptal edilse bile motor "Paused" durumunda kalıyordu;
+            // bu yüzden önce devam ettirilir, sonra iptal edilir
+            if (_synthesizer.State == SynthesizerState.Paused)
+            {
+                _synthesizer.Resume();
+            }
             _synthesizer.SpeakAsyncCancelAll();
         }
 

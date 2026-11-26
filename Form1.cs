@@ -42,8 +42,17 @@ public partial class Form1 : Form
             if (IsDisposed) return;
             BeginInvoke(() =>
             {
-                lblTtsStatus.Text = "Durum: ○ Seslendirme tamamlandı (Beklemede)";
-                lblTtsStatus.ForeColor = Color.DarkSlateGray;
+                // Durdur ile iptal edilen seslendirme de bu olayı tetikler; o durumda "tamamlandı" yazılmaz
+                if (e.Cancelled)
+                {
+                    lblTtsStatus.Text = "Durum: ⏹ Seslendirme durduruldu";
+                    lblTtsStatus.ForeColor = Color.DarkRed;
+                }
+                else
+                {
+                    lblTtsStatus.Text = "Durum: ○ Seslendirme tamamlandı (Beklemede)";
+                    lblTtsStatus.ForeColor = Color.DarkSlateGray;
+                }
                 btnSpeak.Enabled = true;
                 btnPause.Enabled = false;
                 btnResume.Enabled = false;
@@ -63,10 +72,17 @@ public partial class Form1 : Form
                     btnPause.Enabled = false;
                     btnResume.Enabled = true;
                 }
+                else if (e.State == SynthesizerState.Speaking)
+                {
+                    // "Devam Et" sonrası etiket "duraklatıldı" olarak kalıyordu
+                    lblTtsStatus.Text = "Durum: ● Metin seslendiriliyor...";
+                    lblTtsStatus.ForeColor = Color.DarkGreen;
+                    btnPause.Enabled = true;
+                    btnResume.Enabled = false;
+                }
                 else if (e.State == SynthesizerState.Ready)
                 {
-                    lblTtsStatus.Text = "Durum: ○ Beklemede";
-                    lblTtsStatus.ForeColor = Color.DarkSlateGray;
+                    // Durum metnini SpeakCompleted yazar ("tamamlandı" veya "durduruldu"); burada yalnızca butonlar güncellenir
                     btnSpeak.Enabled = true;
                     btnPause.Enabled = false;
                     btnResume.Enabled = false;
