@@ -9,7 +9,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="System.Speech" Version="10.0.14" />
+    <PackageReference Include="Vosk" Version="0.3.38" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Türkçe Vosk konuşma tanıma modeli derleme çıktısına (bin/.../vosk-model/) kopyalanır;
+         uygulama internet bağlantısı veya Windows dil paketi olmadan çalışır. -->
+    <None Update="vosk-model\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
